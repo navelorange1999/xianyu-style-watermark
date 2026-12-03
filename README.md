@@ -4,11 +4,12 @@ A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPE
 
 ## Local use
 
-With Node.js 18 or newer and Python 3 installed, run these commands from the repository root.
+With Node.js 22.13 or newer, Corepack and Python 3 installed, run these commands from the repository root.
 
 ```sh
-npm ci
-npm run dev
+corepack enable pnpm
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 Open http://127.0.0.1:5173. The local build includes the FFmpeg worker and its single-threaded WebAssembly engine. Once dependencies are installed, editing and exporting work offline. With a prebuilt copy of `dist/`, running `python3 scripts/serve.py` is sufficient.
@@ -21,6 +22,6 @@ The editor accepts up to 16 megapixels with a maximum side of 8192 pixels. Custo
 
 ## Build
 
-`npm run build` generates a self-contained local build in `dist/`. The shared demo workflow calls `scripts/build-demo.sh` with a demo slug and release SHA to generate immutable asset paths and the shared shell slots. To stay within the gateway's per-file size limit, gateway releases fetch the pinned FFmpeg WebAssembly binary from jsDelivr on export. Local builds serve it from disk.
+`pnpm run build` generates a self-contained local build in `dist/`. The shared demo workflow calls `scripts/build-demo.sh` with a demo slug and release SHA to generate immutable asset paths and the shared shell slots. To stay within the gateway's per-file size limit, gateway releases fetch the pinned FFmpeg WebAssembly binary from jsDelivr on export. Local builds serve it from disk.
 
-The sample camera photograph comes from [Unsplash](https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f) under the [Unsplash License](https://unsplash.com/license). FFmpeg dependencies and their licenses are listed in the npm lockfile.
+The sample camera photograph comes from [Unsplash](https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f) under the [Unsplash License](https://unsplash.com/license). FFmpeg dependency versions are recorded in pnpm-lock.yaml. License information ships in each dependency's package.
