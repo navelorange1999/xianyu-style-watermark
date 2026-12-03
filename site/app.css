@@ -31,7 +31,7 @@ body.watermark-page { margin: 0; background: var(--site-shell-background, #f7f8f
   .switch button { padding: 4px 13px; border: 0; font-size: 14px; color: var(--editor-muted); border-radius: 6px; background: transparent }
   .switch [aria-pressed=true] { background: var(--editor-ink); color: var(--editor-surface) }
   .board { height: clamp(316px, 34vw, 450px); padding: 30px; display: grid; place-items: center; background-color: var(--editor-recess); background-image: radial-gradient(var(--editor-line) 1px, transparent 1px); background-size: 12px 12px }
-  canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; min-width: 0; box-shadow: 0 3px 12px #242c2026 }
+  .board > :is(img, canvas):not([hidden]) { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; min-width: 0; box-shadow: 0 3px 12px #242c2026 }
   .meta { display: flex; gap: 12px; justify-content: space-between; align-items: center; color: var(--editor-muted); font-size: 13px; padding: 13px 22px }
   #filename { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
   #dimensions, #level { font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap }

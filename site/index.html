@@ -22,11 +22,15 @@
       <section class="panel preview">
         <div class="panel-head"><h2><svg><use href="#frame"/></svg>图片预览</h2>
           <div class="switch" role="group" aria-label="预览模式">
-            <button id="original" aria-pressed="false" type="button">原图</button>
-            <button id="stamped" aria-pressed="true" type="button">效果</button>
+            <button id="original" disabled aria-pressed="false" type="button">原图</button>
+            <button id="stamped" disabled aria-pressed="true" type="button">效果</button>
           </div>
         </div>
-        <div class="board"><canvas id="preview" aria-label="图片效果预览"></canvas></div>
+        <div class="board">
+          <img id="sample-preview" src="{{asset_base}}camera-stamped.webp" width="1280" height="853"
+            alt="盖有「卖掉了」印章的即拍相机示例" fetchpriority="high">
+          <canvas id="preview" aria-label="图片效果预览" hidden></canvas>
+        </div>
         <div class="meta"><span id="filename">示例图片 · 即拍相机</span><span id="dimensions"></span></div>
       </section>
       <section class="panel settings">
@@ -37,9 +41,9 @@
               <svg><use href="#upload"/></svg><strong>选择或拖入图片</strong><small>JPG、PNG、WebP</small>
             </label>
           </div>
-          <div><label for="caption">印章文字</label><input id="caption" type="text" value="卖掉了" maxlength="40" autocomplete="off"></div>
+          <div><label for="caption">印章文字</label><input id="caption" disabled type="text" value="卖掉了" maxlength="40" autocomplete="off"></div>
           <div><div class="range-label"><label for="opacity">蒙层深浅</label><output for="opacity" id="level">38%</output></div>
-            <input id="opacity" type="range" min="0" max="85" value="38"></div>
+            <input id="opacity" disabled type="range" min="0" max="85" value="38"></div>
           <button id="save" type="button" disabled><svg><use href="#download"/></svg><span>下载 PNG</span></button>
           <p id="status" role="status" aria-live="polite"></p>
         </div>
