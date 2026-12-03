@@ -3,6 +3,7 @@ import { paintStamp } from "./stamp.js";
 const byId = id => document.getElementById(id);
 const preview = byId("preview");
 const ctx = preview.getContext("2d");
+const samplePreview = byId("sample-preview");
 const caption = byId("caption");
 const opacity = byId("opacity");
 const save = byId("save");
@@ -16,6 +17,8 @@ let loading = false;
 let exporting = false;
 
 function update() {
+  caption.disabled = opacity.disabled = !photo || exporting;
+  byId("original").disabled = byId("stamped").disabled = !photo;
   save.disabled = !photo || !caption.value.trim() || loading || exporting;
   byId("level").value = opacity.value + "%";
   byId("original").setAttribute("aria-pressed", String(!showStamp));
@@ -25,6 +28,8 @@ function update() {
   ctx.clearRect(0, 0, width, height);
   ctx.drawImage(photo, 0, 0, width, height);
   if (showStamp) paintStamp(ctx, width, height, caption.value.trim(), Number(opacity.value));
+  preview.hidden = false;
+  samplePreview.hidden = true;
 }
 
 async function openPhoto(input) {
@@ -85,7 +90,7 @@ caption.oninput = opacity.oninput = () => { status.textContent = ""; showStamp =
 save.onclick = async () => {
   if (save.disabled) return;
   exporting = true;
-  file.disabled = caption.disabled = opacity.disabled = true;
+  file.disabled = true;
   update();
   save.querySelector("span").textContent = "正在生成…";
   status.textContent = "FFmpeg 正在本机合成图片。";
@@ -104,7 +109,7 @@ save.onclick = async () => {
     status.textContent = "生成失败，请重试或选择较小的图片。";
   } finally {
     exporting = false;
-    file.disabled = caption.disabled = opacity.disabled = false;
+    file.disabled = false;
     save.querySelector("span").textContent = "下载 PNG";
     update();
   }

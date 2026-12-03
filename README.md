@@ -1,6 +1,6 @@
 # Xianyu Style Watermark
 
-A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPEG, PNG or WebP, enter a caption, adjust the pale overlay opacity, and download the stamped PNG at the original display dimensions. The included sample is editable immediately.
+A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPEG, PNG or WebP, enter a caption, adjust the pale overlay opacity, and download the stamped PNG at the original display dimensions. The page displays a pre-rendered version of the stamped camera sample while the editor loads the original photo. Once the canvas is ready, the same sample can be edited and exported.
 
 ## Local use
 
