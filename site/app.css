@@ -1,61 +1,62 @@
-:root {
-  color-scheme: light;
-  --ink: #202420;
-  --muted: #62685f;
-  --line: #d9dcd2;
-  --lime: #ddf56a;
+body.watermark-page { margin: 0; background: var(--site-shell-background, #f7f8f3) }
+
+.watermark-editor {
+  --editor-ink: var(--site-shell-foreground, #202420);
+  --editor-muted: var(--site-shell-muted-foreground, #62685f);
+  --editor-line: var(--site-shell-border, #cdd1c5);
+  --editor-surface: var(--popover, white);
+  --editor-recess: var(--muted, #eff1ea);
+  width: min(1180px, calc(100% - 80px));
+  margin-inline: auto;
+  padding-block: 42px 60px;
+  color: var(--editor-ink);
   font: 16px/1.5 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  color: var(--ink);
-  background: #f7f8f3;
-}
-* { box-sizing: border-box }
-body { margin: 0 }
-.symbols { position: absolute; width: 0; height: 0; overflow: hidden }
-svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
-button, input { font: inherit }
-button { cursor: pointer }
-:focus-visible, .drop:focus-within { outline: 3px solid #587016; outline-offset: 4px }
-main { width: min(1180px, calc(100% - 80px)); margin-inline: auto }
-h2, .switch, #save { display: inline-flex; align-items: center }
-main { padding-block: 42px 60px }
-h1, h2, p { margin: 0 }
-h1 { font-size: clamp(36px, 4.5vw, 54px); font-weight: 850; letter-spacing: -.055em; line-height: 1.18 }
-.period { color: #809d24; margin-left: .06em }
-.intro { margin: 10px 0 28px; color: var(--muted) }
-.editor { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(292px, 1fr); gap: 20px; align-items: start }
-.panel { min-width: 0; background: white; border: 1px solid #cdd1c5; border-radius: 16px; overflow: hidden }
-.panel-head { min-height: 63px; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 12px }
-h2 { font-size: 17px; gap: 9px; font-weight: 750 }
-.switch { padding: 3px; border-radius: 8px; background: #eff1ea }
-.switch button { padding: 4px 13px; border: 0; font-size: 14px; color: var(--muted); border-radius: 6px; background: transparent }
-.switch [aria-pressed=true] { background: var(--ink); color: white }
-.board { height: clamp(316px, 34vw, 450px); padding: 30px; display: grid; place-items: center; background-color: #e9ece4; background-image: radial-gradient(#bcc3b5 1px, transparent 1px); background-size: 12px 12px }
-canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; min-width: 0; box-shadow: 0 3px 12px #242c2026 }
-.meta { display: flex; gap: 12px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; padding: 13px 22px }
-#filename { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
-#dimensions, #level { font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap }
-.fields { padding: 20px 22px; display: grid; gap: 20px }
-label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 9px }
-.drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 106px; border: 1.5px dashed #aeb6a1; border-radius: 10px; background: #f7f9f2; margin: 0; cursor: pointer }
-.drop:hover, .drop.dragging { border-color: #6c812a; background: #f2f8dd }
-.drop svg { width: 22px; height: 22px; margin-bottom: 6px }
-.drop strong { font-size: 15px }
-.drop small { margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 450 }
-#file { position: absolute; width: 1px; height: 1px; opacity: 0 }
-#caption { width: 100%; border: 1px solid #bdc4b5; padding: 9px 12px; border-radius: 8px; color: var(--ink); background: white }
-.range-label { display: flex; justify-content: space-between; align-items: baseline }
-#level { font-size: 14px }
-#opacity { width: 100%; margin: 5px 0; accent-color: #596f19; cursor: pointer }
-#save { justify-content: center; gap: 9px; font-weight: 750; border: 1px solid var(--ink); background: var(--lime); color: var(--ink); border-radius: 9px; min-height: 46px; box-shadow: 0 2px 0 var(--ink) }
-#save:not(:disabled):hover { background: #cfee44 }
-#save:disabled { opacity: .55; cursor: default }
-#status { font-size: 14px; color: var(--muted) }
-#status:empty { display: none }
-@media(max-width: 780px) {
-  main { width: min(580px, calc(100% - 32px)) }
-  main { padding-top: 28px }
-  .editor { grid-template-columns: 1fr; gap: 15px }
-  .board { height: clamp(235px, 65vw, 355px); padding: 22px }
-  .intro { margin-bottom: 22px }
-  .panel-head, .fields { padding-inline: 16px }
+
+  &, & * { box-sizing: border-box }
+  .symbols { position: absolute; width: 0; height: 0; overflow: hidden }
+  svg:not(.symbols) { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+  button, input { font: inherit }
+  button { cursor: pointer }
+  :focus-visible, .drop:focus-within { outline: 3px solid var(--ring, #587016); outline-offset: 4px }
+  h2, .switch, #save { display: inline-flex; align-items: center }
+  h1, h2, p { margin: 0 }
+  h1 { font-size: clamp(36px, 4.5vw, 54px); font-weight: 850; letter-spacing: -.055em; line-height: 1.18 }
+  .period { color: var(--primary, #809d24); margin-left: .06em }
+  .intro { margin: 10px 0 28px; color: var(--editor-muted) }
+  .editor { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(292px, 1fr); gap: 20px; align-items: start }
+  .panel { min-width: 0; background: var(--editor-surface); border: 1px solid var(--editor-line); border-radius: 16px; overflow: hidden }
+  .panel-head { min-height: 63px; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--editor-line); gap: 12px }
+  h2 { font-size: 17px; gap: 9px; font-weight: 750 }
+  .switch { padding: 3px; border-radius: 8px; background: var(--editor-recess) }
+  .switch button { padding: 4px 13px; border: 0; font-size: 14px; color: var(--editor-muted); border-radius: 6px; background: transparent }
+  .switch [aria-pressed=true] { background: var(--editor-ink); color: var(--editor-surface) }
+  .board { height: clamp(316px, 34vw, 450px); padding: 30px; display: grid; place-items: center; background-color: var(--editor-recess); background-image: radial-gradient(var(--editor-line) 1px, transparent 1px); background-size: 12px 12px }
+  canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; min-width: 0; box-shadow: 0 3px 12px #242c2026 }
+  .meta { display: flex; gap: 12px; justify-content: space-between; align-items: center; color: var(--editor-muted); font-size: 13px; padding: 13px 22px }
+  #filename { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+  #dimensions, #level { font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap }
+  .fields { padding: 20px 22px; display: grid; gap: 20px }
+  label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 9px }
+  .drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 106px; border: 1.5px dashed var(--input, #aeb6a1); border-radius: 10px; background: var(--editor-recess); margin: 0; cursor: pointer }
+  .drop:hover, .drop.dragging { border-color: var(--primary, #6c812a); background: var(--accent, #f2f8dd) }
+  .drop svg { width: 22px; height: 22px; margin-bottom: 6px }
+  .drop strong { font-size: 15px }
+  .drop small { margin-top: 2px; color: var(--editor-muted); font-size: 12px; font-weight: 450 }
+  #file { position: absolute; width: 1px; height: 1px; opacity: 0 }
+  #caption { width: 100%; border: 1px solid var(--input, #bdc4b5); padding: 9px 12px; border-radius: 8px; color: var(--editor-ink); background: var(--editor-surface) }
+  .range-label { display: flex; justify-content: space-between; align-items: baseline }
+  #level { font-size: 14px }
+  #opacity { width: 100%; margin: 5px 0; accent-color: var(--primary, #596f19); cursor: pointer }
+  #save { justify-content: center; gap: 9px; font-weight: 750; border: 1px solid var(--editor-ink); background: #ddf56a; color: #202420; border-radius: 9px; min-height: 46px; box-shadow: 0 2px 0 var(--editor-ink) }
+  #save:not(:disabled):hover { background: #cfee44 }
+  #save:disabled { opacity: .55; cursor: default }
+  #status { font-size: 14px; color: var(--editor-muted) }
+  #status:empty { display: none }
+  @media(max-width: 780px) {
+    & { width: min(580px, calc(100% - 32px)); padding-top: 28px }
+    .editor { grid-template-columns: 1fr; gap: 15px }
+    .board { height: clamp(235px, 65vw, 355px); padding: 22px }
+    .intro { margin-bottom: 22px }
+    .panel-head, .fields { padding-inline: 16px }
+  }
 }
