@@ -1,4 +1,4 @@
-# Sold Stamp
+# Xianyu Style Watermark
 
 A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPEG, PNG or WebP, enter a caption, adjust the pale overlay opacity, and download the stamped PNG at the original display dimensions. The included sample is editable immediately.
 

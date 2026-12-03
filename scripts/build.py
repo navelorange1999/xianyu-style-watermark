@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 output = root / "dist"
-slug = os.getenv("DEMO_SLUG", "sold-stamp")
+slug = os.getenv("DEMO_SLUG", "xianyu-style-watermark")
 release = os.getenv("DEMO_RELEASE")
 if slug == "api" or not re.fullmatch(r"(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*", slug):
     raise ValueError("Invalid demo slug")
