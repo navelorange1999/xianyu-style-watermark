@@ -2,10 +2,11 @@
   "name": "xianyu-style-watermark",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@11.23.0",
   "type": "module",
   "scripts": {
     "build": "python3 -I scripts/build.py",
-    "dev": "npm run build && python3 scripts/serve.py"
+    "dev": "pnpm run build && python3 scripts/serve.py"
   },
   "dependencies": {
     "@ffmpeg/core": "0.12.10",

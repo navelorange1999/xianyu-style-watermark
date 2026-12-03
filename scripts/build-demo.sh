@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-npm ci --ignore-scripts --no-audit --no-fund
-npm run build
+corepack pnpm install --frozen-lockfile --ignore-scripts
+corepack pnpm run build
