@@ -1,6 +1,6 @@
 # Sold Stamp
 
-A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPEG, PNG or WebP, enter a caption, adjust the dimming, and download the stamped PNG at the original display dimensions. The included sample is editable immediately.
+A browser-local photo editor inspired by the sold overlays on Xianyu. Drop a JPEG, PNG or WebP, enter a caption, adjust the pale overlay opacity, and download the stamped PNG at the original display dimensions. The included sample is editable immediately.
 
 ## Local use
 
