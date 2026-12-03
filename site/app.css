@@ -15,15 +15,8 @@ svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width:
 button, input { font: inherit }
 button { cursor: pointer }
 :focus-visible, .drop:focus-within { outline: 3px solid #587016; outline-offset: 4px }
-.mast { background: #fbfcf8; border-bottom: 1px solid var(--line) }
-.mast-inner, main { width: min(1180px, calc(100% - 80px)); margin-inline: auto }
-.mast-inner { height: 72px; display: flex; justify-content: space-between; align-items: center }
-.brand, .brandmark, .privacy, h2, .switch, #save { display: inline-flex; align-items: center }
-.brand { gap: 11px; font-size: 23px; font-weight: 800; letter-spacing: -1.3px }
-.brandmark { background: var(--lime); border: 1.5px solid var(--ink); border-radius: 10px; width: 36px; height: 36px; justify-content: center; transform: rotate(-5deg) }
-.brandmark svg { width: 23px; height: 23px; stroke-width: 2 }
-.privacy { font-size: 14px; color: var(--muted); gap: 7px }
-.privacy svg { width: 16px; height: 16px }
+main { width: min(1180px, calc(100% - 80px)); margin-inline: auto }
+h2, .switch, #save { display: inline-flex; align-items: center }
 main { padding-block: 42px 60px }
 h1, h2, p { margin: 0 }
 h1 { font-size: clamp(36px, 4.5vw, 54px); font-weight: 850; letter-spacing: -.055em; line-height: 1.18 }
@@ -59,9 +52,8 @@ label { display: block; font-size: 15px; font-weight: 650; margin-bottom: 9px }
 #status { font-size: 14px; color: var(--muted) }
 #status:empty { display: none }
 @media(max-width: 780px) {
-  .mast-inner, main { width: min(580px, calc(100% - 32px)) }
+  main { width: min(580px, calc(100% - 32px)) }
   main { padding-top: 28px }
-  .mast-inner { height: 60px }
   .editor { grid-template-columns: 1fr; gap: 15px }
   .board { height: clamp(235px, 65vw, 355px); padding: 22px }
   .intro { margin-bottom: 22px }
