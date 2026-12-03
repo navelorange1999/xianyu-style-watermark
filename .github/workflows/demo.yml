@@ -1,0 +1,19 @@
+name: Release demo
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  demo:
+    uses: navelorange1999/chankay-demo-template/.github/workflows/release.yml@9f7f514ae0dfbfee82c5ba061ae350033a74a665
+    with:
+      locale: zh-CN
+    secrets:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
